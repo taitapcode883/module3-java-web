@@ -1,0 +1,38 @@
+CREATE DATABASE IF NOT EXISTS tcomplex;
+USE tcomplex;
+
+CREATE TABLE IF NOT EXISTS mat_bang (
+    ma_mat_bang VARCHAR(10) PRIMARY KEY,
+    trang_thai ENUM('Trống','Hạ tầng','Đầy đủ'),
+    dien_tich INT CHECK (dien_tich > 20),
+    tang INT CHECK (tang BETWEEN 1 AND 15),
+    loai_mat_bang ENUM('Văn phòng chia sẻ','Văn phòng trọn gói'),
+    gia_tien DOUBLE CHECK (gia_tien > 1000000),
+    ngay_bat_dau DATE,
+    ngay_ket_thuc DATE
+);
+
+SHOW TABLES;
+DESC mat_bang;
+INSERT INTO mat_bang VALUES
+('MB-01-01','Trống',50,1,'Văn phòng chia sẻ',2000000,'2024-01-01','2024-12-31'),
+('MB-02-02','Đầy đủ',80,3,'Văn phòng trọn gói',5000000,'2023-06-01','2024-06-01'),
+('MB-03-03','Hạ tầng',30,2,'Văn phòng chia sẻ',1500000,'2024-03-01','2025-03-01');
+
+SELECT * FROM mat_bang;
+
+SELECT *
+FROM mat_bang
+ORDER BY dien_tich ASC;
+
+SELECT *
+FROM mat_bang
+WHERE loai_mat_bang = 'Văn phòng chia sẻ';
+
+SELECT *
+FROM mat_bang
+WHERE tang = 2;
+
+SELECT *
+FROM mat_bang
+WHERE gia_tien >= 2000000;
